@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* HEADER */
+        .header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .title-left {
+            font-weight: bold;
+            color: #4facfe;
+            font-size: 14px;
+        }
+
+        .header h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .logout-wrapper {
+            text-align: right;
+        }
+
+        .logout {
+            text-decoration: none;
+            padding: 8px 15px;
+            background: #ff4d4d;
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #cc0000;
+        }
+
+        /* BUTTON */
+        .add-btn {
+            display: inline-block;
+            margin: 10px 0 15px;
+            padding: 10px 15px;
+            background: #4facfe;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #00c6ff;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        th {
+            background: #4facfe;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* BADGE */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .laki {
+            background: #3498db;
+        }
+
+        .perempuan {
+            background: #e84393;
+        }
+
+        /* EMPTY */
+        .empty {
+            text-align: center;
+            color: #aaa;
+            padding: 20px;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="title-left">MY Website 20230140073</div>
+        <h2>Data Mahasiswa</h2>
+        <div class="logout-wrapper">
+            <a href="/" class="logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- BUTTON -->
+    <a href="/form" class="add-btn">+ Tambah Data</a>
+
+    <!-- TABLE -->
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Jenis Kelamin</th>
+        </tr>
+
+        <tr th:each="u, i : ${data}">
+            <td th:text="${i.index + 1}"></td>
+            <td th:text="${u.nama}"></td>
+            <td th:text="${u.nim}"></td>
+            <td>
+                <span th:text="${u.jenisKelamin}"
+                      th:classappend="${u.jenisKelamin == 'Laki-laki'} ? 'badge laki' : 'badge perempuan'">
+                </span>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(data)}">
+            <td colspan="4" class="empty">Belum ada data</td>
+        </tr>
+    </table>
+
+
+
+</div>
+
+</body>
+</html>
